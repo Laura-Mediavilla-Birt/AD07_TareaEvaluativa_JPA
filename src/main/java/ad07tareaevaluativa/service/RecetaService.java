@@ -1,12 +1,12 @@
-package ad05tareaevaluativa.service;
+package ad07tareaevaluativa.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import ad05tareaevaluativa.model.Receta;
-import ad05tareaevaluativa.repository.RecetaRepository;
+import ad07tareaevaluativa.model.Receta;
+import ad07tareaevaluativa.repository.RecetaRepository;
 
 @Service
 public class RecetaService {

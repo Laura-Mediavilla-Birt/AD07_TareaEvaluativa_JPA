@@ -1,4 +1,4 @@
-package ad05tareaevaluativa.model;
+package ad07tareaevaluativa.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;

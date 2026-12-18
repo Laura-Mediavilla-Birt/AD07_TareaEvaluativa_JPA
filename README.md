@@ -1,124 +1,124 @@
-# AD05 - Tarea Evaluativa
+# AD07_TareaEvaluativa_JPA
 
-## Aplicación web: Mi Recetario
+API REST desarrollada con **Spring Boot**, **Spring Data JPA** y **Oracle XE** para gestionar recetas y sus pasos. El proyecto reutiliza las entidades relacionadas `Receta` y `Paso` de la tarea AD05 y permite realizar operaciones CRUD mediante endpoints REST.
 
-Aplicación web desarrollada con Spring Boot para gestionar recetas y sus pasos de elaboración. Permite realizar operaciones CRUD (crear, consultar, modificar y eliminar) sobre ambas entidades.
-
-## Tecnologías utilizadas
+## Tecnologías
 
 - Java 21
 - Spring Boot 3.5.7
+- Spring Web
 - Spring Data JPA
-- Spring MVC
-- Hibernate
-- Thymeleaf
-- Bootstrap 5
-- Oracle Database XE 21c
+- Oracle XE
 - Maven
-- Eclipse IDE
+- Postman para las pruebas
 
-## Funcionalidades
+## Requisitos previos
 
-### Gestión de recetas
-- Listar todas las recetas.
-- Añadir nuevas recetas.
-- Editar recetas existentes.
-- Eliminar recetas.
+- Java 21 instalado.
+- Maven (o el Maven Wrapper incluido en el proyecto).
+- Oracle XE en ejecución.
+- Una base de datos Oracle accesible mediante el servicio `XEPDB1`.
 
-### Gestión de pasos
-- Consultar los pasos de elaboración.
-- Añadir pasos asociados a una receta.
-- Editar pasos.
-- Eliminar pasos individualmente.
+## Configuración de la conexión a Oracle
 
-### Relación entre entidades
-
-La aplicación utiliza dos entidades relacionadas:
-
-- **Receta:** entidad principal.
-- **Paso:** entidad dependiente de una receta.
-
-La relación es de uno a muchos (1:N). Una receta puede tener varios pasos y cada paso pertenece a una única receta.
-
-Se utiliza `CascadeType.ALL` y `orphanRemoval = true` para que, al eliminar una receta, también se eliminen sus pasos asociados.
-
-## Estructura del proyecto
-
-```text
-AD05_TareaEvaluativa
-│
-├── src/main/java/ad05tareaevaluativa
-│   ├── controller
-│   ├── model
-│   ├── repository
-│   ├── service
-│   └── Ad05TareaEvaluativaApplication.java
-│
-├── src/main/resources
-│   ├── templates
-│   │   ├── recetas
-│   │   └── pasos
-│   ├── application.properties.example
-│   └── static
-│
-├── .gitignore
-├── pom.xml
-└── README.md
-```
-
-## Configuración de la base de datos
-
-La aplicación utiliza Oracle Database XE 21c.
-
-Antes de ejecutar el proyecto, es necesario disponer de una base de datos Oracle XE y configurar el acceso en el archivo `application.properties`.
-
-Los datos de conexión utilizados durante el desarrollo son:
-
-- **Servicio:** XEPDB1
-- **Puerto:** 1521
-- **Usuario:** LAURA_AD05
-- **Contraseña:** la configurada para el usuario de Oracle.
-
-La conexión JDBC tiene el siguiente formato:
+1. Copia el archivo `src/main/resources/application.properties.example` y crea una copia llamada `application.properties` en la misma carpeta.
+2. Abre `application.properties` y configura los datos de conexión de tu instalación local. Por ejemplo:
 
 ```properties
+spring.application.name=AD07_TareaEvaluativa_JPA
 spring.datasource.url=jdbc:oracle:thin:@localhost:1521/XEPDB1
-spring.datasource.username=LAURA_AD05
-spring.datasource.password=TU_CONTRASEÑA
+spring.datasource.username=TU_USUARIO_ORACLE
+spring.datasource.password=TU_CONTRASENA_ORACLE
 spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.OracleDialect
 
-server.port=8085
+server.port=8086
 ```
 
-El repositorio incluye el archivo `application.properties.example` como plantilla de configuración.
+Sustituye `TU_USUARIO_ORACLE` y `TU_CONTRASENA_ORACLE` por las credenciales de tu base de datos. **No publiques ni compartas el archivo `application.properties` con credenciales reales.** Este archivo está excluido del repositorio mediante `.gitignore`; el repositorio incluye únicamente la plantilla `application.properties.example`.
 
-Para utilizarlo:
+La configuración anterior usa una contraseña escrita localmente en `application.properties`; no necesita configurar la variable de entorno `DB_PASSWORD`.
 
-1. Copiar `application.properties.example`.
-2. Renombrar la copia como `application.properties`.
-3. Sustituir `TU_CONTRASEÑA` por la contraseña correspondiente al usuario de Oracle.
+## Compilar y ejecutar
 
-El archivo `application.properties` real no debe subirse al repositorio para evitar publicar credenciales.
+Desde la carpeta raíz del proyecto, ejecuta:
 
-## Ejecución del proyecto
+```bash
+mvn clean package
+```
 
-1. Clonar el repositorio de GitHub.
-2. Importar el proyecto en Eclipse como proyecto Maven.
-3. Configurar la conexión con Oracle en `application.properties`.
-4. Actualizar las dependencias Maven.
-5. Ejecutar la clase `Ad05TareaEvaluativaApplication.java`.
+Para iniciar la aplicación desde Eclipse, selecciona el proyecto y utiliza **Run As → Spring Boot App**. También se puede ejecutar con Maven:
 
-Una vez iniciada la aplicación, acceder desde el navegador a:
+```bash
+mvn spring-boot:run
+```
 
-[http://localhost:8085/recetas](http://localhost:8085/recetas)
+La aplicación se inicia en:
 
-## Autora
+```text
+http://localhost:8086
+```
 
-**Laura Mediavilla Valdelvira**
+## Endpoints REST
 
-Ciclo formativo: Desarrollo de Aplicaciones Multiplataforma (DAM)  
-Curso: 2026-2027
+### Recetas
+
+| Método | Endpoint | Descripción | Respuesta esperada |
+|---|---|---|---|
+| GET | `/api/recetas` | Lista todas las recetas. | `200 OK` |
+| GET | `/api/recetas/{id}` | Consulta una receta por su identificador. | `200 OK` o `404 Not Found` |
+| POST | `/api/recetas` | Crea una receta. | `201 Created` |
+| PUT | `/api/recetas/{id}` | Modifica una receta existente. | `200 OK` o `404 Not Found` |
+| DELETE | `/api/recetas/{id}` | Elimina una receta. | `204 No Content` o `404 Not Found` |
+
+### Pasos
+
+| Método | Endpoint | Descripción | Respuesta esperada |
+|---|---|---|---|
+| GET | `/api/pasos` | Lista todos los pasos. | `200 OK` |
+| GET | `/api/pasos/{id}` | Consulta un paso por su identificador. | `200 OK` o `404 Not Found` |
+| POST | `/api/pasos` | Crea un paso asociado a una receta existente. | `201 Created` o `400 Bad Request` |
+| PUT | `/api/pasos/{id}` | Modifica un paso y comprueba la receta asociada. | `200 OK`, `400 Bad Request` o `404 Not Found` |
+| DELETE | `/api/pasos/{id}` | Elimina un paso individual. | `204 No Content` o `404 Not Found` |
+
+Todas las rutas se prueban con el servidor local en el puerto `8086`. Por ejemplo:
+
+```text
+GET http://localhost:8086/api/recetas
+GET http://localhost:8086/api/pasos
+```
+
+## Relación entre entidades y borrado en cascada
+
+Una receta puede tener varios pasos. Cada paso pertenece a una receta. La relación está configurada en las entidades JPA para que, al eliminar una receta, también se eliminen sus pasos asociados. En cambio, al eliminar un paso individual, la receta y los demás pasos permanecen.
+
+## Pruebas
+
+Las operaciones se han comprobado mediante Postman, incluyendo:
+
+- Operaciones GET, POST, PUT y DELETE para recetas y pasos.
+- Consulta de identificadores inexistentes para comprobar respuestas `404 Not Found`.
+- Creación de un paso asociado a una receta inexistente para comprobar la respuesta `400 Bad Request`.
+- Eliminación individual de un paso y comprobación de que la receta sigue existiendo.
+- Eliminación de una receta y comprobación del borrado en cascada de sus pasos.
+
+## Estructura general
+
+```text
+src/main/java/ad07tareaevaluativa/
+├── controller/
+│   ├── RecetaRestController.java
+│   └── PasoRestController.java
+├── dto/
+│   ├── RecetaDTO.java
+│   └── PasoDTO.java
+├── model/
+│   ├── Receta.java
+│   └── Paso.java
+└── repository/
+    ├── RecetaRepository.java
+    └── PasoRepository.java
+```

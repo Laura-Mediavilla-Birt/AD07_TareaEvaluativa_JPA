@@ -1,12 +1,12 @@
-package ad05tareaevaluativa.service;
+package ad07tareaevaluativa.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import ad05tareaevaluativa.model.Paso;
-import ad05tareaevaluativa.repository.PasoRepository;
+import ad07tareaevaluativa.model.Paso;
+import ad07tareaevaluativa.repository.PasoRepository;
 
 @Service
 public class PasoService {

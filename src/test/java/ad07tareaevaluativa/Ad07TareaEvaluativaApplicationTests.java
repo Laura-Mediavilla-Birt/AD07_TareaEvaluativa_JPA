@@ -1,10 +1,10 @@
-package ad05tareaevaluativa;
+package ad07tareaevaluativa;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Ad05TareaEvaluativaApplicationTests {
+class Ad07TareaEvaluativaApplicationTests {
 
 	@Test
 	void contextLoads() {
